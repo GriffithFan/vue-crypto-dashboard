@@ -1,85 +1,60 @@
 <script setup lang="ts">
 import { RouterLink, RouterView } from 'vue-router'
-import HelloWorld from './components/HelloWorld.vue'
+import { SearchBar } from '@/components/crypto'
 </script>
 
 <template>
-  <header>
-    <img alt="Vue logo" class="logo" src="@/assets/logo.svg" width="125" height="125" />
+  <div class="min-h-screen bg-slate-900">
+    <!-- Navigation -->
+    <header class="sticky top-0 z-50 bg-slate-900/80 backdrop-blur-md border-b border-slate-800">
+      <nav class="max-w-7xl mx-auto px-4 py-4">
+        <div class="flex items-center justify-between gap-4">
+          <!-- Logo -->
+          <RouterLink to="/" class="flex items-center gap-2 text-white font-bold text-xl hover:text-indigo-400 transition-colors shrink-0">
+            <span class="text-2xl">💎</span>
+            <span class="hidden sm:inline">CryptoDash</span>
+          </RouterLink>
 
-    <div class="wrapper">
-      <HelloWorld msg="You did it!" />
+          <!-- Search Bar -->
+          <div class="flex-1 max-w-md hidden md:block">
+            <SearchBar />
+          </div>
 
-      <nav>
-        <RouterLink to="/">Home</RouterLink>
-        <RouterLink to="/about">About</RouterLink>
+          <!-- Nav Links -->
+          <div class="flex items-center gap-4 sm:gap-6">
+            <RouterLink
+              to="/"
+              class="text-slate-400 hover:text-white transition-colors font-medium"
+              active-class="!text-indigo-400"
+            >
+              Dashboard
+            </RouterLink>
+            <RouterLink
+              to="/watchlist"
+              class="text-slate-400 hover:text-white transition-colors font-medium flex items-center gap-1"
+              active-class="!text-indigo-400"
+            >
+              <span class="hidden sm:inline">Watchlist</span>
+              <span class="sm:hidden">⭐</span>
+            </RouterLink>
+          </div>
+        </div>
+        
+        <!-- Mobile Search -->
+        <div class="mt-3 md:hidden">
+          <SearchBar />
+        </div>
       </nav>
-    </div>
-  </header>
+    </header>
 
-  <RouterView />
+    <!-- Main Content -->
+    <RouterView />
+  </div>
 </template>
 
 <style scoped>
-header {
-  line-height: 1.5;
-  max-height: 100vh;
-}
-
-.logo {
-  display: block;
-  margin: 0 auto 2rem;
-}
-
-nav {
-  width: 100%;
-  font-size: 12px;
-  text-align: center;
-  margin-top: 2rem;
-}
-
-nav a.router-link-exact-active {
-  color: var(--color-text);
-}
-
-nav a.router-link-exact-active:hover {
-  background-color: transparent;
-}
-
-nav a {
-  display: inline-block;
-  padding: 0 1rem;
-  border-left: 1px solid var(--color-border);
-}
-
-nav a:first-of-type {
-  border: 0;
-}
-
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
-  }
-
-  .logo {
-    margin: 0 2rem 0 0;
-  }
-
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
-  }
-
-  nav {
-    text-align: left;
-    margin-left: -1rem;
-    font-size: 1rem;
-
-    padding: 1rem 0;
-    margin-top: 1rem;
-  }
+/* Navigation active state enhancement */
+a.router-link-active {
+  color: #818cf8;
 }
 </style>
