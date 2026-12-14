@@ -1,5 +1,7 @@
 # Vue Crypto Dashboard
 
+[![CI](https://github.com/GriffithFan/vue-crypto-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/GriffithFan/vue-crypto-dashboard/actions/workflows/ci.yml)
+
 Panel de precios de criptomonedas sobre la API pública de CoinGecko. Proyecto de
 práctica con Vue 3 y TypeScript.
 
