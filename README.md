@@ -1,20 +1,51 @@
-﻿# Vue Crypto Dashboard
+# Vue Crypto Dashboard
 
-> Dashboard en tiempo real de criptomonedas con Vue 3 + TypeScript
+Panel de precios de criptomonedas sobre la API pública de CoinGecko. Proyecto de
+práctica con Vue 3 y TypeScript.
 
-## Features
-- Precios en tiempo real (WebSocket)
-- Graficos interactivos (Chart.js)
-- Watchlist personal
-- Modo oscuro/claro
-- PWA offline
+## Qué hace
 
-## Tech Stack
-Vue 3 | TypeScript | Pinia | Chart.js | TailwindCSS
+- **Listado de mercado** con precio, variación y capitalización, y buscador.
+- **Ficha por moneda** con gráfico de precio histórico (24 h, 7 d, 30 d, 1 año) hecho
+  con Chart.js.
+- **Watchlist propia**, que se guarda en `localStorage` y sobrevive al recargar.
+- **Monedas en tendencia** y estadísticas generales del mercado.
+- **Refresco automático** cada 60 segundos, con un limitador que espacia las llamadas
+  1,5 s para no chocar contra el límite de la API pública.
 
-## Setup
+## Qué no tiene (todavía)
+
+CoinGecko público no ofrece WebSocket, así que la actualización es por *polling*, no
+*push*. Tampoco hay modo claro/oscuro ni soporte offline: la interfaz es oscura fija.
+
+## Stack
+
+Vue 3 (Composition API) · TypeScript · Pinia · Vue Router · Chart.js · Tailwind CSS · Vite
+
+## Cómo correrlo
+
+```bash
 npm install
-npm run dev
+npm run dev        # servidor de desarrollo
+npm run build      # chequeo de tipos + build de producción
+npm run lint
+```
 
-## Author
-Ulises Lazarte - github.com/GriffithFan
+No hace falta clave de API: CoinGecko tiene un plan público sin autenticación.
+
+## Estructura
+
+```
+src/
+  components/crypto/   tarjetas, buscador, tendencias, estadísticas
+  components/charts/   gráfico de precio
+  components/ui/       botones, badges, spinner
+  composables/         refresco automático, formateo, búsqueda
+  stores/crypto.ts     estado y watchlist (Pinia)
+  services/api.ts      cliente de CoinGecko con limitador de llamadas
+  views/               inicio, detalle, watchlist, acerca de
+```
+
+## Licencia
+
+MIT. Ver [LICENSE](LICENSE).

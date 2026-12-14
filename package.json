@@ -1,5 +1,5 @@
 {
-  "name": "proyecto1",
+  "name": "vue-crypto-dashboard",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -13,8 +13,9 @@
     "test:unit": "vitest",
     "build-only": "vite build",
     "type-check": "vue-tsc --build",
-    "lint": "eslint . --fix --cache",
-    "format": "prettier --write --experimental-cli src/"
+    "lint": "eslint .",
+    "format": "prettier --write --experimental-cli src/",
+    "lint:fix": "eslint . --fix --cache"
   },
   "dependencies": {
     "@vueuse/core": "^14.1.0",
@@ -50,5 +51,7 @@
     "vite-plugin-vue-devtools": "^8.0.5",
     "vitest": "^4.0.14",
     "vue-tsc": "^3.1.5"
-  }
+  },
+  "description": "Panel de precios de criptomonedas sobre la API publica de CoinGecko",
+  "license": "MIT"
 }

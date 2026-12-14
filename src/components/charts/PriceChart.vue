@@ -12,6 +12,7 @@ import {
   Legend,
   Filler,
 } from 'chart.js'
+import type { TooltipItem } from 'chart.js'
 import { cryptoApi } from '@/services/api'
 
 ChartJS.register(
@@ -59,9 +60,9 @@ async function fetchChartData() {
     
     priceData.value = { labels, prices }
     
-    if (prices.length >= 2) {
-      const firstPrice = prices[0]
-      const lastPrice = prices[prices.length - 1]
+    const firstPrice = prices[0]
+    const lastPrice = prices[prices.length - 1]
+    if (firstPrice !== undefined && lastPrice !== undefined && firstPrice !== 0) {
       priceChange.value = ((lastPrice - firstPrice) / firstPrice) * 100
     }
   } catch (error) {
@@ -107,8 +108,10 @@ const chartOptions = {
       padding: 12,
       displayColors: false,
       callbacks: {
-        label: (context: { parsed: { y: number } }) => {
-          return `$${context.parsed.y.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+        label: (context: TooltipItem<'line'>) => {
+          const valor = context.parsed.y
+          if (valor === null || valor === undefined) return ''
+          return `$${valor.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
         },
       },
     },
@@ -141,11 +144,13 @@ const chartOptions = {
 }
 
 watch(priceData, (newData) => {
+  const [datasetBase] = chartData.value.datasets
+  if (!datasetBase) return
   const color = priceChange.value >= 0 ? '#10b981' : '#ef4444'
   chartData.value = {
     labels: newData.labels,
     datasets: [{
-      ...chartData.value.datasets[0],
+      ...datasetBase,
       data: newData.prices,
       borderColor: color,
       backgroundColor: priceChange.value >= 0 

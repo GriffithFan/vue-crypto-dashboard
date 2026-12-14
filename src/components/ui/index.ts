@@ -1,5 +1,5 @@
 export { default as LoadingSpinner } from './LoadingSpinner.vue'
 export { default as PriceChange } from './PriceChange.vue'
 export { default as BaseButton } from './BaseButton.vue'
-export { default as Card } from './Card.vue'
-export { default as Badge } from './Badge.vue'
+export { default as BaseCard } from './BaseCard.vue'
+export { default as BaseBadge } from './BaseBadge.vue'
